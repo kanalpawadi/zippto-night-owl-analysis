@@ -22,3 +22,11 @@ Running notes on where the AI assistant (Claude) helped, how each output was che
    Fix: added a real interference check (night on-time 80.36% vs 80.26%, p = 0.82).
 3. **Smaller slips:** a profiling query used `partial` and `cost` as column aliases; both are reserved words in DuckDB, so the queries failed. The "All cities" break-even row
    came out empty because NULL-filled placeholder columns were used instead of a real aggregate. Both were found when the code ran.
+4. **A plausible but false claim in the redesigned dashboard:** the plain-English Q&A said night deliveries are
+   "much faster than day (less traffic at night!)", and the hero said night deliveries "are fast". The data says the opposite.
+   Night orders take 12.5 minutes on average vs 9.1 in the day. They are on time more often (80.3% vs 66.6%) only because the night promise is
+   15 minutes, not 10. Fixed the wording. Lesson: "on-time %" is relative to the promise, not a measure of speed.
+5. **The what-if planner did not reproduce reality at its own baseline.** Its "Real data today" setting rounded the inputs
+   (fee Rs 11.58 to Rs 12, volume 32.75 to 32.7) and showed +Rs 9,754 "change vs. real data" when it should show Rs 0.
+   Fixed by starting from the exact values. The "Charge Rs 25 to all" scenario now also applies the experiment's
+   volume effect (about 7% fewer night orders) instead of assuming demand stays the same.

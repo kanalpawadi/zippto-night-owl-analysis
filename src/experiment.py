@@ -122,7 +122,8 @@ def md_table(df, fmt=",.4f"):
 def main():
     TABLES.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(ROOT / "data" / "zippto.duckdb"), read_only=True)
-    u = con.sql(USERS_SQL).df()
+    # sort so the bootstrap resamples the same users on every run (GROUP BY order is not stable)
+    u = con.sql(USERS_SQL).df().sort_values('customer_id', ignore_index=True)
     wk = con.sql(WEEKLY_SQL).df()
     n_t, n_c = (u.grp == T).sum(), (u.grp == C).sum()
     t, c = u[u.grp == T], u[u.grp == C]

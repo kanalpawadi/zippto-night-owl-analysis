@@ -14,6 +14,8 @@ India AI Open, Round 2, Data Analyst (Gen AI) build.
 | `src/experiment.py` | M4 experiment readout: randomisation, ITT effects with CIs, CUPED, bootstrap, novelty -> `outputs/experiment.md` |
 | `src/export_dashboard_data.py` | Exports cleaned orders as a compact binary (`dashboard/public/data/`) for the dashboard |
 | `dashboard/` | M5 interactive dashboard (React + Vite + Recharts). Filters run on all 316,981 orders in the browser |
+| `streamlit_app.py`, `streamlit_dashboard/` | M5 dashboard on Streamlit (submission link): same data and numbers, click-to-drill charts, custom styling in `streamlit_dashboard/ui.py` |
+| `run_all.ps1` | Runs the whole pipeline; `-Dashboard` also starts the React app |
 | `src/crosscheck.py` | Independent pandas re-implementation used to verify every answer |
 | `outputs/answers.md` | Answer table (M3) with the query behind each answer |
 | `outputs/data_quality.md` | Data quality log (M1): issue, rows affected, fix, counts before/after |
@@ -32,6 +34,14 @@ Dashboard (local):
 .venv\Scripts\python src\export_dashboard_data.py
 cd dashboard; npm install; npm run dev
 ```
-Deployment: `.github/workflows/deploy-dashboard.yml` publishes `dashboard/` to GitHub Pages on each push to `main`.
+Streamlit dashboard (local):
+```powershell
+.venv\Scripts\streamlit run streamlit_app.py
+```
+Or run everything in one go: `.\run_all.ps1` (add `-Dashboard` to start the React app too).
+
+Deployment:
+- Streamlit: Streamlit Community Cloud, repo `kanalpawadi/zippto-night-owl-analysis`, branch `main`, main file `streamlit_app.py`. It reads `dashboard/public/data/` from the repo, so no pipeline run is needed there.
+- React: `.github/workflows/deploy-dashboard.yml` publishes `dashboard/` to GitHub Pages on each push to `main` (https://kanalpawadi.github.io/zippto-night-owl-analysis/).
 
 Model training / forecasting notebooks are run in Google Colab (see `notebooks/`).

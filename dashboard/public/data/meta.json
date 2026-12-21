@@ -111,14 +111,14 @@
  "gross_margin_on_goods": 0.22,
  "packaging_cost_per_order": 7.0,
  "assigned_users": {
-  "Gurugram|control": 3798,
-  "Gurugram|free_delivery": 3729,
   "Bengaluru|control": 7119,
   "Hyderabad|free_delivery": 3727,
-  "Mumbai|control": 6254,
+  "Gurugram|control": 3798,
+  "Mumbai|free_delivery": 6387,
   "Hyderabad|control": 3731,
   "Bengaluru|free_delivery": 7255,
-  "Mumbai|free_delivery": 6387
+  "Mumbai|control": 6254,
+  "Gurugram|free_delivery": 3729
  },
  "store_nights": 896,
  "night_store_cost_total": 2060800.0

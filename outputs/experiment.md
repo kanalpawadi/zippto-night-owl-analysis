@@ -48,7 +48,7 @@ Each effect has a 95% CI. The diff CI uses Welch's method, and the relative-lift
 
 **Robustness of the primary metric** (night orders per user is a skewed count):
 
-- User-level bootstrap (2000 resamples): lift 95% CI +10.2% to +19.6%.
+- User-level bootstrap (2000 resamples): lift 95% CI +10.1% to +19.5%.
 - Mann-Whitney U: p = 1.6e-02. Chi-square on conversion: p = 3.8e-01.
 - CUPED on pre-launch order count (theta = 0.004) narrows the CI a little and leaves the point estimate the same. That fits a clean randomisation.
 - Power: with 42,000 users, the minimum detectable effect (80% power, alpha 0.05) on night orders per user is 0.040 orders, about 6.1% of control. The study is well powered for frequency and margin, and less so for small AOV differences.
