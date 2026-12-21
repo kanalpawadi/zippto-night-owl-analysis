@@ -1,0 +1,125 @@
+{
+ "rows": 316981,
+ "columns": [
+  {
+   "name": "gmv",
+   "type": "float32",
+   "offset": 0
+  },
+  {
+   "name": "discount",
+   "type": "float32",
+   "offset": 1267924
+  },
+  {
+   "name": "refund",
+   "type": "float32",
+   "offset": 2535848
+  },
+  {
+   "name": "store_cost",
+   "type": "float32",
+   "offset": 3803772
+  },
+  {
+   "name": "cust",
+   "type": "uint16",
+   "offset": 5071696
+  },
+  {
+   "name": "city",
+   "type": "uint8",
+   "offset": 5705660
+  },
+  {
+   "name": "hour",
+   "type": "uint8",
+   "offset": 6022644
+  },
+  {
+   "name": "week",
+   "type": "uint8",
+   "offset": 6339628
+  },
+  {
+   "name": "grp",
+   "type": "uint8",
+   "offset": 6656612
+  },
+  {
+   "name": "fee",
+   "type": "uint8",
+   "offset": 6973596
+  },
+  {
+   "name": "on_time",
+   "type": "uint8",
+   "offset": 7290580
+  },
+  {
+   "name": "promised",
+   "type": "uint8",
+   "offset": 7607564
+  },
+  {
+   "name": "delivered",
+   "type": "uint8",
+   "offset": 7924548
+  }
+ ],
+ "cities": [
+  "Bengaluru",
+  "Mumbai",
+  "Gurugram",
+  "Hyderabad"
+ ],
+ "groups": [
+  "control",
+  "free_delivery"
+ ],
+ "weeks": {
+  "first_monday": "2026-08-03",
+  "count": 16,
+  "launch_week": 9
+ },
+ "rider_cost_by_hour": [
+  58.0,
+  58.0,
+  58.0,
+  58.0,
+  42.0,
+  42.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  34.0,
+  42.0,
+  42.0
+ ],
+ "gross_margin_on_goods": 0.22,
+ "packaging_cost_per_order": 7.0,
+ "assigned_users": {
+  "Gurugram|control": 3798,
+  "Gurugram|free_delivery": 3729,
+  "Bengaluru|control": 7119,
+  "Hyderabad|free_delivery": 3727,
+  "Mumbai|control": 6254,
+  "Hyderabad|control": 3731,
+  "Bengaluru|free_delivery": 7255,
+  "Mumbai|free_delivery": 6387
+ },
+ "store_nights": 896,
+ "night_store_cost_total": 2060800.0
+}
