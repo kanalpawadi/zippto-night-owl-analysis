@@ -1,0 +1,10 @@
+{
+  "orders_total": 316981,
+  "night_margin": -21.5218,
+  "day_margin": 97.1743,
+  "night_margin_before_store": 48.7096,
+  "store_cost_per_night": 2300.0,
+  "orders_per_store_night": 32.7489,
+  "breakeven_orders": 47.2186,
+  "data_bytes": 2201514
+}

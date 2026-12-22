@@ -2,7 +2,8 @@
 
 Usage (after run_pipeline.py): .venv/Scripts/python src/export_dashboard_data.py
 Writes dashboard/public/data/orders.dat (gzip, decompressed in the browser)
-and dashboard/public/data/meta.json (column layout, dimension labels, denominators).
+and dashboard/public/data/meta.json (column layout, dimension labels, denominators),
+plus dashboard/src/headline.json (the numbers shown while the order file is still loading).
 """
 import gzip
 import json
@@ -24,6 +25,28 @@ COLUMNS = [
     ("city", "uint8"), ("hour", "uint8"), ("week", "uint8"), ("grp", "uint8"),
     ("fee", "uint8"), ("on_time", "uint8"), ("promised", "uint8"), ("delivered", "uint8"),
 ]
+
+
+def write_headline(con):
+    """Headline numbers for the loading screen. Run after orders.dat is written: it records its size."""
+    total = con.sql("SELECT count(*) FROM f_orders").fetchone()[0]
+    night_n, night_cm, before = con.sql("""SELECT count(*), avg(contribution_margin), avg(contribution_margin + night_store_cost)
+                                           FROM f_orders WHERE week_no >= 9 AND day_night = 'Night'""").fetchone()
+    day_cm = con.sql("SELECT avg(contribution_margin) FROM f_orders WHERE week_no >= 9 AND day_night = 'Day'").fetchone()[0]
+    nights, cost = con.sql("SELECT count(*), sum(store_cost) FROM store_nights").fetchone()
+    per_night = float(cost) / nights
+    headline = {
+        "orders_total": total,
+        "night_margin": round(float(night_cm), 4),
+        "day_margin": round(float(day_cm), 4),
+        "night_margin_before_store": round(float(before), 4),
+        "store_cost_per_night": per_night,
+        "orders_per_store_night": round(night_n / nights, 4),
+        "breakeven_orders": round(per_night / float(before), 4),
+        "data_bytes": (DEST / "orders.dat").stat().st_size,
+    }
+    (ROOT / "dashboard" / "src" / "headline.json").write_text(json.dumps(headline, indent=2) + "\n", encoding="utf-8")
+    return headline
 
 
 def main():
@@ -80,6 +103,7 @@ def main():
     }
     (DEST / "orders.dat").write_bytes(gzip.compress(bytes(buf), 9))
     (DEST / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    write_headline(con)
     print(f"{len(df):,} rows, raw {len(buf)/1e6:.1f} MB, gzip {(DEST / 'orders.dat').stat().st_size/1e6:.1f} MB")
 
 

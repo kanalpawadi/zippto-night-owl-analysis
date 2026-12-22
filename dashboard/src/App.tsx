@@ -9,6 +9,7 @@ import {
 import {
   AlertIcon, ChartIcon, CheckCircleIcon, ChevronDownIcon, MoonIcon, ResetIcon, SlidersIcon, SunIcon,
 } from './components/Icons'
+import { LoadingScreen } from './components/LoadingScreen'
 import { Simulator } from './components/Simulator'
 import { SimpleQA } from './components/SimpleQA'
 
@@ -53,16 +54,16 @@ const METRICS: Record<MetricKey, { label: string; of: (a: Acc) => number; fmt: (
 export default function App() {
   const [orders, setOrders] = useState<Orders | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [loaded, setLoaded] = useState(0)
   const [f, setF] = useState<Filters>(SINCE_LAUNCH)
   const [tab, setTab] = useState<ViewTab>('all')
   const [theme, setTheme] = useState<'light' | 'dark' | null>(null)
 
-  useEffect(() => { loadOrders().then(setOrders).catch((e) => setError(String(e))) }, [])
+  useEffect(() => { loadOrders(setLoaded).then(setOrders).catch((e) => setError(e instanceof Error ? e.message : String(e))) }, [])
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme }, [theme])
   const r = useMemo(() => (orders ? aggregate(orders, f) : null), [orders, f])
 
-  if (error) return <div className="loading">Could not load the data: {error}</div>
-  if (!orders || !r) return <div className="loading">Loading 316,981 real delivered orders…</div>
+  if (!orders || !r) return <LoadingScreen loaded={loaded} error={error} />
 
   const set = (patch: Partial<Filters>) => setF((p) => ({ ...p, ...patch }))
   const toggle = (arr: number[], v: number) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v].sort())

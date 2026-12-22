@@ -36,12 +36,31 @@ export interface Orders {
 
 const CTORS = { float32: Float32Array, uint16: Uint16Array, uint8: Uint8Array } as const
 
-export async function loadOrders(): Promise<Orders> {
+// Reads a response body, reporting the bytes received so far.
+async function readWithProgress(res: Response, onProgress?: (bytes: number) => void): Promise<ArrayBuffer> {
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  if (!res.body) return res.arrayBuffer()
+  const chunks: Uint8Array<ArrayBuffer>[] = []
+  let got = 0
+  const reader = res.body.getReader()
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    chunks.push(value)
+    got += value.length
+    onProgress?.(got)
+  }
+  return new Blob(chunks).arrayBuffer()
+}
+
+export async function loadOrders(onProgress?: (bytes: number) => void): Promise<Orders> {
   const base = import.meta.env.BASE_URL
-  const meta: Meta = await (await fetch(`${base}data/meta.json`)).json()
   // orders.dat is gzip-compressed. Check the gzip header ourselves, so it still works
   // when a host has already decompressed it in transit.
-  const raw = await (await fetch(`${base}data/orders.dat`)).arrayBuffer()
+  const [meta, raw] = await Promise.all([
+    fetch(`${base}data/meta.json`).then((r) => r.json() as Promise<Meta>),
+    fetch(`${base}data/orders.dat`).then((r) => readWithProgress(r, onProgress)),
+  ])
   const head = new Uint8Array(raw, 0, 2)
   const buf = head[0] === 0x1f && head[1] === 0x8b
     ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
