@@ -101,7 +101,7 @@ def data_quality(con):
     steps = [
         ("0. Raw load", "orders.csv as delivered", "-", "-", raw, raw),
         ("1. UTC vs IST timestamps", "legacy_pos rows are ISO UTC ('...Z'); app rows are IST. "
-         f"Unfixed, {pre_night_naive:,} delivered orders fall in 00-04 before launch (impossible); fixed: {pre_night_fixed}.",
+         f"Unfixed, {pre_night_naive:,} delivered rows (duplicates included) fall in 00-04 before launch (impossible); fixed: {pre_night_fixed}.",
          f"{utc:,}", "Converted UTC + 5:30 to IST", raw, raw),
         ("2. City spellings", f"13 spellings for 4 cities (Bombay, mumbai, BLR, Bangalore, 'bengaluru ', Gurgaon, Hyd ...). "
          f"Unmapped after fix: {unmapped}; city vs store-city mismatches: {store_mismatch}.",

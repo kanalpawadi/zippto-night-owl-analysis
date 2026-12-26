@@ -13,18 +13,19 @@ if (-not (Test-Path $py)) {
 }
 
 $steps = @(
-    @('1/5 Cleaning + 12 answers   (sql/01_clean.sql, sql/02_model.sql, sql/questions)', 'src\run_pipeline.py'),
-    @('2/5 Independent pandas cross-check', 'src\crosscheck.py'),
-    @('3/5 Unit economics (M2)', 'src\unit_economics.py'),
-    @('4/5 Experiment readout (M4)', 'src\experiment.py'),
-    @('5/5 Dashboard data export', 'src\export_dashboard_data.py')
+    @('1/6 Cleaning + 12 answers   (sql/01_clean.sql, sql/02_model.sql, sql/questions)', 'src\run_pipeline.py'),
+    @('2/6 Independent pandas cross-check', 'src\crosscheck.py'),
+    @('3/6 Unit economics (M2)', 'src\unit_economics.py'),
+    @('4/6 Experiment readout (M4)', 'src\experiment.py'),
+    @('5/6 Dashboard data export', 'src\export_dashboard_data.py'),
+    @('6/6 Report with CFO memo (PDF)', 'src\build_report.py')
 )
 foreach ($s in $steps) {
     Write-Host "`n== $($s[0])" -ForegroundColor Cyan
     & $py $s[1]
     if ($LASTEXITCODE -ne 0) { throw "Step failed: $($s[1])" }
 }
-Write-Host "`nDone. Reports: outputs\answers.md, data_quality.md, unit_economics.md, experiment.md" -ForegroundColor Green
+Write-Host "`nDone. Reports: outputs\answers.md, data_quality.md, unit_economics.md, experiment.md, report.pdf" -ForegroundColor Green
 
 if ($Dashboard) {
     Set-Location (Join-Path $PSScriptRoot 'dashboard')

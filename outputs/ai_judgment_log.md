@@ -8,7 +8,7 @@ Running notes on where the AI assistant (Claude) helped, how each output was che
 
 ## How it was checked
 - **Two independent implementations:** `src/crosscheck.py` (pandas) shares no code with the SQL pipeline. All 12 answers match exactly.
-- **Check that the timezone fix works:** before the UTC fix, 3,483 delivered orders fall at 00-04 before launch, which is impossible. After the fix there are 0.
+- **Check that the timezone fix works:** before the UTC fix, 3,483 delivered rows (duplicates included) fall at 00-04 before launch, which is impossible. After the fix there are 0.
 - **Store-cost check:** the per-order allocation adds up to exactly 896 store-nights x Rs 2,300 = Rs 20,60,800.
 - **Duplicate pairs:** after the timestamp and city fixes, 0 duplicate pairs disagree on status, GMV or time.
 - **Experiment:** the bootstrap and Mann-Whitney results agree with the Welch/delta-method results for the primary metric.
@@ -30,3 +30,7 @@ Running notes on where the AI assistant (Claude) helped, how each output was che
    (fee Rs 11.58 to Rs 12, volume 32.75 to 32.7) and showed +Rs 9,754 "change vs. real data" when it should show Rs 0.
    Fixed by starting from the exact values. The "Charge Rs 25 to all" scenario now also applies the experiment's
    volume effect (about 7% fewer night orders) instead of assuming demand stays the same.
+6. **The first CFO memo left out an option.** It compared the plan with today but not with closing nights in all four cities, which made
+   "keep Bengaluru and Mumbai" look like a clear win. A separate Claude reviewer, asked to read it as a sceptical CFO, caught it.
+   Re-checked with `sql/04_scenarios.sql`: the plan beats closing everywhere by only Rs 0.66 lakh in 8 weeks, Mumbai is a coin-flip
+   (37.2 orders per store-night expected vs 37.1 needed), and if refunds are counted as losses closing everywhere is better. The memo now says so.

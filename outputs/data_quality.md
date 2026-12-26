@@ -5,7 +5,7 @@ Every planted issue, rows affected, the fix, and row counts before and after. Ge
 | Step | Issue found | Rows affected | Fix | Rows before | Rows after |
 |---|---|---:|---|---:|---:|
 | 0. Raw load | orders.csv as delivered | - | - | 340,249 | 340,249 |
-| 1. UTC vs IST timestamps | legacy_pos rows are ISO UTC ('...Z'); app rows are IST. Unfixed, 3,483 delivered orders fall in 00-04 before launch (impossible); fixed: 0. | 102,224 | Converted UTC + 5:30 to IST | 340,249 | 340,249 |
+| 1. UTC vs IST timestamps | legacy_pos rows are ISO UTC ('...Z'); app rows are IST. Unfixed, 3,483 delivered rows (duplicates included) fall in 00-04 before launch (impossible); fixed: 0. | 102,224 | Converted UTC + 5:30 to IST | 340,249 | 340,249 |
 | 2. City spellings | 13 spellings for 4 cities (Bombay, mumbai, BLR, Bangalore, 'bengaluru ', Gurgaon, Hyd ...). Unmapped after fix: 0; city vs store-city mismatches: 0. | 102,359 | Mapped lower(trim(city)) to canonical name | 340,249 | 340,249 |
 | 3. Duplicate rows | 1,133 byte-identical copies + 2,569 cross-system copies (same order in UTC and IST, different city spelling). Pairs disagreeing after fixes 1-2: 0. | 3,702 | Kept 1 row per order_id (prefer app row) | 340,249 | 336,547 |
 | 4. Test orders | is_test=True, customer C_TEST_QA, id 'T...', GMV Rs 1 (917 raw rows incl. duplicates). | 900 | Removed | 336,547 | 335,647 |

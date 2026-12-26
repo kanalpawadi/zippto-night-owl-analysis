@@ -34,7 +34,7 @@ FROM read_json_auto('data/raw/cost_sheet.json');
 -- ---------- 1. Staging: typed, IST timestamps, canonical city ----------
 -- Issue: legacy_pos rows are ISO-8601 UTC ('...T..Z'); app rows are naive IST.
 -- Fix  : UTC + 5h30 -> IST. (A midnight-4AM window is meaningless without this:
---        unfixed, 3,490 delivered orders look like "night" orders before launch.)
+--        unfixed, 3,483 delivered raw rows (excluding test orders) look like "night" orders before launch.)
 -- Issue: 13 spellings of 4 cities. Fix: map lower(trim(city)) to canonical name.
 CREATE OR REPLACE TABLE stg_orders AS
 SELECT
