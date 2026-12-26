@@ -26,7 +26,7 @@ html, body, [class*="css"], .stApp, button, input, textarea { font-family:"Plus 
 [data-testid="stSidebar"] .stButton button { font-size:12px; padding:4px 6px; min-height:34px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:999px; }
 [data-testid="stSidebar"] .stButton button:hover { background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.35); }
 [data-testid="stSidebar"] a { color:#ffb37a !important; }
-[data-testid="stSidebar"] [data-testid="stSliderThumbValue"], [data-testid="stSidebar"] [data-testid="stSliderTickBar"] * { color:#ffffff !important; }
+[data-testid="stSidebar"] [role="group"] [data-testid="stSliderThumbValue"] *, [data-testid="stSidebar"] [data-testid="stSliderThumbValue"], [data-testid="stSidebar"] [data-testid="stSliderTickBar"] * { color:#ffffff !important; }
 .side-title { font-size:20px; font-weight:800; margin:0 0 2px; }
 .side-sub { font-size:12.5px; opacity:.75; margin-bottom:10px; }
 
@@ -110,7 +110,7 @@ def hero(night_cm: float, day_cm: float, before_store: float, per_store_night: f
     <h1>Are late-night orders making or losing money?</h1>
     <div class="hero-answer">{verdict}</div>
     <p>Before the fixed ₹2,300 cost of keeping a store open each night, a night order earns ₹{before_store:,.2f}.
-       Stores average {per_store_night:.1f} night orders a night but need {needed:.1f} to cover that cost, so it is a volume problem, not a price problem.</p>
+       Stores average {per_store_night:.1f} night orders a night but need {needed:.1f} to cover that cost.</p>
     <div class="hero-stats">
       <div class="hero-stat"><span>Night margin / order</span><b>−₹{abs(night_cm):,.2f}</b></div>
       <div class="hero-stat"><span>Day margin / order</span><b>₹{day_cm:,.2f}</b></div>

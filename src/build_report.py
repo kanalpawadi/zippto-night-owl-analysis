@@ -16,7 +16,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 REPO = "https://github.com/kanalpawadi/zippto-night-owl-analysis"
-REACT = "https://kanalpawadi.github.io/zippto-night-owl-analysis/"
+DASHBOARD = "https://zippto-night-owl-kp.streamlit.app/"
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe", "google-chrome", "chromium"]
 NIGHT, DAY, FREE, CTRL = "#257de0", "#f47230", "#f2a600", "#00a583"
@@ -133,7 +133,7 @@ def main():
     assert plan > 0 > fee_all, "memo wording assumes the two-city plan is positive and the fee alone is not enough"
     assert Q[7][0]["city"] == "Hyderabad"
 
-    dash = args.dashboard_url or REACT
+    dash = args.dashboard_url or DASHBOARD
     links = f'Dashboard: <a href="{dash}">{dash}</a> · Code: <a href="{REPO}">{REPO}</a>'
 
     memo = f"""<section class="memo">

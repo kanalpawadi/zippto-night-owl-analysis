@@ -2,6 +2,10 @@
 
 India AI Open, Round 2, Data Analyst (Gen AI) build.
 
+- **Dashboard:** https://zippto-night-owl-kp.streamlit.app/
+- **Report with CFO memo:** https://kanalpawadi.github.io/zippto-night-owl-analysis/report.pdf
+- **React version with a what-if planner:** https://kanalpawadi.github.io/zippto-night-owl-analysis/
+
 ## Layout
 | Path | What |
 |---|---|
